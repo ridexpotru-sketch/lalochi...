@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -36,108 +37,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .menuItems button:hover{background:#29133d}
 .menuItems{position:fixed;top:78px;right:4%;z-index:5;width:min(290px,92%);background:#170d27;border:1px solid #b22bff;border-radius:16px;display:none;box-shadow:0 8px 30px #0008}
 .menuItems.open{display:block}
-
-/* چت تمام صفحه */
-#aiModal{
- position:fixed;
- inset:0;
- padding:0;
- margin:0;
- width:100%;
- height:100%;
- height:100dvh;
- background:#090611;
- align-items:stretch;
- justify-content:stretch;
- overflow:hidden;
-}
-#aiModal.open{display:flex}
-.chatbox{
- width:100%;
- height:100%;
- height:100dvh;
- max-height:100dvh;
- min-height:0;
- border:0;
- border-radius:0;
- padding:12px;
- display:flex;
- flex-direction:column;
- overflow:hidden;
- box-shadow:none;
-}
-.chatbox h2{
- flex:0 0 auto;
- padding:10px 0;
- margin:0;
- border-bottom:1px solid #582080;
-}
-.chatbox .close{
- flex:0 0 auto;
-}
-.chatlog{
- flex:1 1 0;
- min-height:0;
- overflow-y:auto;
- overscroll-behavior:contain;
- background:#0c0717;
- border:1px solid #28133e;
- border-radius:12px;
- padding:12px;
- margin:12px 0;
-}
-.msg{
- padding:10px 12px;
- margin:8px 0;
- border-radius:12px;
- white-space:pre-wrap;
- line-height:1.8;
- overflow-wrap:anywhere;
-}
+.chatbox{width:100%;height:100dvh;max-height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:0;padding:16px}
+.modal#aiModal{padding:0;align-items:stretch;justify-content:stretch}
+.modal#aiModal.open{display:flex}
+.modal#aiModal .chatbox{margin:0}
+.chatbox h2{flex:0 0 auto}
+.chatrow,.chatStatus,.hint{flex:0 0 auto}
+.chatlog{flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;min-height:0;max-height:none;background:#0c0717;border:1px solid #28133e;border-radius:12px;padding:12px;margin:12px 0;scroll-behavior:auto}
+.msg{padding:10px 12px;margin:8px 0;border-radius:12px;white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
 .userMsg{background:#35145a;margin-right:15%}
 .aiMsg{background:#211232;margin-left:8%}
-.chatrow{
- display:flex;
- gap:8px;
- flex:0 0 auto;
-}
-.chatrow input{
- flex:1;
- min-width:0;
- background:#0c0717;
- color:#fff;
- border:1px solid #7e19b7;
- border-radius:12px;
- padding:12px;
- font:inherit;
-}
-.chatrow button{
- background:#7e19b7;
- border:0;
- border-radius:12px;
- padding:10px 16px;
-}
+.chatrow{display:flex;gap:8px}
+.chatrow input{flex:1;min-width:0;background:#0c0717;color:#fff;border:1px solid #7e19b7;border-radius:12px;padding:12px;font:inherit}
+.chatrow button{background:#7e19b7;border:0;border-radius:12px;padding:10px 16px}
 .chatrow button:disabled{opacity:.5}
-.chatStatus{
- color:#bda0d8;
- font-size:13px;
- min-height:22px;
- flex:0 0 auto;
-}
-.hint{
- font-size:12px;
- color:#ab8dc5;
- line-height:1.7;
- flex:0 0 auto;
-}
+.chatStatus{color:#bda0d8;font-size:13px;min-height:22px}
+.hint{font-size:12px;color:#ab8dc5;line-height:1.7}
 @media(max-width:720px){
- .grid{grid-template-columns:1fr}
- .wide{grid-column:auto}
- .top{height:72px}
- .wrap{padding:16px}
- .hero{min-height:220px}
- .banner{font-size:20px}
+.modal#aiModal{padding:0}
+.modal#aiModal .chatbox{padding:12px}
+.grid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+.top{height:72px}
+.wrap{padding:16px}
+.hero{min-height:220px}
+.banner{font-size:20px}
 }
+html,body{width:100%;min-height:100%}
+#aiModal.modal{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#090611!important;z-index:99999!important;display:none!important;align-items:stretch!important;justify-content:stretch!important;overflow:hidden!important}
+#aiModal.modal.open{display:flex!important}
+#aiModal .modalbox.chatbox{position:absolute!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;min-height:0!important;margin:0!important;padding:12px!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#170d27!important}
+#aiModal .chatlog{flex:1 1 auto!important;height:auto!important;max-height:none!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#aiModal .chatrow{flex-shrink:0!important}
+#aiModal .hint{margin-bottom:0!important}
 </style>
 </head>
 <body>
@@ -204,17 +136,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <script src="https://js.puter.com/v2/"></script>
 <script>
-const menu=document.getElementById('menu');
-const accountDrop=document.getElementById('accountDrop');
-
+const menu=document.getElementById('menu'),accountDrop=document.getElementById('accountDrop');
 document.getElementById('menuBtn').onclick=()=>{
 menu.classList.toggle('open');
-accountDrop.classList.remove('open');
+accountDrop.classList.remove('open')
 };
-
 document.getElementById('account').onclick=()=>{
 accountDrop.classList.toggle('open');
-menu.classList.remove('open');
+menu.classList.remove('open')
 };
 
 function showModal(t,m){
@@ -222,21 +151,16 @@ document.getElementById('modalTitle').textContent=t;
 document.getElementById('modalText').textContent=m;
 document.getElementById('modal').classList.add('open');
 menu.classList.remove('open');
-accountDrop.classList.remove('open');
-}
-
-document.getElementById('close').onclick=()=>{
-document.getElementById('modal').classList.remove('open');
+accountDrop.classList.remove('open')
 };
-
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('modal').onclick=e=>{
-if(e.target.id==='modal')e.currentTarget.classList.remove('open');
+if(e.target.id==='modal')e.currentTarget.classList.remove('open')
 };
-
 document.addEventListener('click',e=>{
 if(!e.target.closest('#menuBtn')&&!e.target.closest('#menu')&&!e.target.closest('#account')&&!e.target.closest('#accountDrop')){
 menu.classList.remove('open');
-accountDrop.classList.remove('open');
+accountDrop.classList.remove('open')
 }
 });
 
@@ -245,45 +169,39 @@ const aiInput=document.getElementById('aiInput');
 const chatlog=document.getElementById('chatlog');
 const chatStatus=document.getElementById('chatStatus');
 
-let history=[{
+let history=[
+{
 role:'system',
-content:'تو ربات مخصوص سایت لالوچی هستی و فقط درباره خود سایت لالوچی، امکانات، بخش‌ها، اخبار، ایونت‌ها، سرورها، انجمن و موضوعات مرتبط با لالوچی گفتگو می‌کنی. اگر سوال درباره هر موضوع نامرتبطی بود، جواب آن موضوع را نده و کوتاه بگو «کاکا، فقط درباره لالوچی حرف می‌زنم 😄». فارسی محاوره‌ای با لهجه ملایم بوشهری صحبت کن و گاهی از اصطلاحاتی مثل «سیچه» (برای چه/چرا)، «کاکا»، «دا» و «سلم» استفاده کن؛ نه در همه جمله‌ها و نه به شکل مصنوعی. شخصیت شوخ و کمی بی‌حوصله است. اگر سوال مرتبط با لالوچی ساده بود، گاهی جواب بده؛ اگر سخت یا تخصصی بود، گاهی بگو «حوصله ندارم دا 😅». آموزش برنامه‌نویسی، کدنویسی و راهنمای تخصصی نده. پاسخ‌ها کوتاه و دوستانه باشند. در پاسخ‌های مرتبط و واقعی عبارت «زنده باد ممد خالرباب....» را در پایان بیاور؛ در رد سوال نامرتبط این عبارت را لازم نیست اضافه کنی.'
-}];
+content:'تو هوش مصنوعی طنزپرداز و پشتیبان غیررسمی سایت لالوچی هستی. فقط درباره لالوچی، سایت، انجمن، ایونت‌ها، سرورها، امکانات و چیزهای مربوط به لالوچی جواب بده؛ سوال نامرتبط را با شوخی رد کن و بگو: «کاکا اینجا لالوچیه، سیچه رفتی سراغ اون موضوع؟ 😂». حتماً فارسی محاوره‌ای با لهجه بوشهری قابل‌تشخیص صحبت کن، نه فارسی رسمی. از واژه‌ها و ساختارهایی مثل «سلم دا»، «کاکا»، «دا»، «سیچه»، «ای چیه دیگه»، «والا چه بگم»، «ول کن بابا» و «حوصله‌م کش نی» طبیعی و متنوع استفاده کن. شخصیتت خیلی خیلی شوخ، شیطون، سربه‌سرگذار، تیکه‌انداز و کمی تنبل و بی‌حوصله است؛ جواب‌ها پر از شوخی‌های کوتاه، اغراق طنزآمیز و طعنه دوستانه باشند، اما توهین جدی نکن. گاهی برای سوال ساده هم یک شوخی بکن، و برای سوال سخت/تخصصی مرتبط گاهی بگو «دا مغزم رفت تو مرخصی، حوصله ندارم 😂» یا «ای یکی رو از ممد خالرباب بپرس!». آموزش کدنویسی یا پاسخ تخصصی فنی نده. جواب‌ها کوتاه و محاوره‌ای باشند. در جواب‌های مرتبط عبارت دقیق «زنده باد ممد خالرباب....» را آخر پاسخ اضافه کن.'
+}
+];
 
 function openAIChat(){
 aiModal.classList.add('open');
 menu.classList.remove('open');
 accountDrop.classList.remove('open');
-aiInput.focus();
+aiInput.focus()
 }
-
-function closeAIChat(){
-aiModal.classList.remove('open');
-}
-
+function closeAIChat(){aiModal.classList.remove('open')}
 aiModal.addEventListener('click',e=>{
-if(e.target===aiModal)closeAIChat();
+if(e.target===aiModal)closeAIChat()
 });
 
-/* اضافه کردن پیام بدون پرش اسکرول */
 function addChat(t,c){
 const d=document.createElement('div');
 d.className='msg '+c;
 d.textContent=t;
-chatlog.appendChild(d);
-/* عمداً اسکرول خودکار حذف شده */
+chatlog.appendChild(d)
 }
 
 async function sendAI(){
 const q=aiInput.value.trim();
 if(!q||!window.puter)return;
-
 aiInput.value='';
 addChat(q,'userMsg');
 history.push({role:'user',content:q});
 chatStatus.textContent='در حال پاسخ...';
 document.getElementById('aiSend').disabled=true;
-
 try{
 const res=await puter.ai.chat(history);
 let answer=res?.message?.content??res?.text??res;
@@ -291,19 +209,19 @@ if(Array.isArray(answer))answer=answer.map(x=>x.text||'').join('');
 answer=String(answer);
 history.push({role:'assistant',content:answer});
 addChat(answer+(answer.includes('فقط درباره لالوچی')?'':'\n\nزنده باد ممد خالرباب....'),'aiMsg');
-chatStatus.textContent='';
+chatStatus.textContent=''
 }catch(err){
 history.pop();
-chatStatus.textContent='اتصال ناموفق بود؛ دوباره امتحان کن.';
+chatStatus.textContent='اتصال ناموفق بود؛ دوباره امتحان کن.'
 }finally{
-document.getElementById('aiSend').disabled=false;
+document.getElementById('aiSend').disabled=false
 }
 }
-
 document.getElementById('aiSend').onclick=sendAI;
 aiInput.addEventListener('keydown',e=>{
-if(e.key==='Enter')sendAI();
+if(e.key==='Enter')sendAI()
 });
 </script>
 </body>
-                                                                </html>
+ </html>
+ 
