@@ -1,28 +1,411 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لالوچی</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لالوچی 👑</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
-*{box-sizing:border-box}body{margin:0;background:#090611;color:#f7f1ff;font-family:Vazirmatn,Tahoma,sans-serif}button{font:inherit;color:inherit;cursor:pointer}.top{height:86px;display:flex;align-items:center;justify-content:space-between;padding:16px 4%;border-bottom:1px solid #8e16d9;background:#100a1d;position:sticky;top:0;z-index:4}.logo{font-weight:800;font-size:clamp(22px,4vw,36px);color:#d65cff;text-shadow:0 0 16px #9a00ff}.pill,.menuBtn{border:1px solid #b22bff;background:#180c2a;border-radius:30px;padding:10px 16px}.menuBtn{border-radius:14px;font-size:24px}.drop{display:none;position:absolute;top:75px;left:4%;background:#160d26;border:1px solid #b22bff;border-radius:14px;padding:12px;min-width:180px}.drop.open{display:block}.hero{min-height:290px;display:grid;place-items:center;text-align:center;padding:30px 18px;background:radial-gradient(ellipse at 65% 40%,#5c168a 0,#28104d 32%,#10091d 70%);border-bottom:1px solid #7e19b7}.hero h1{font-size:clamp(35px,7vw,70px);margin:0;text-shadow:0 4px 20px #b300ff}.hero p{color:#d7b9ff;font-size:18px}.wrap{max-width:1100px;margin:auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid #9c24e8;border-radius:18px;background:linear-gradient(145deg,#1c1030,#10091d);padding:18px;min-height:160px;box-shadow:0 0 14px #4b087533}.card h2{font-size:20px;margin:0 0 14px;color:#e6c5ff}.empty{border-radius:12px;background:#0c0717;border:1px solid #28133e;min-height:90px;display:grid;place-items:center;color:#9b7bbd}.wide{grid-column:span 2}.banner{margin-top:20px;border-radius:18px;border:1px solid #9c24e8;padding:30px;text-align:center;background:linear-gradient(120deg,#250b46,#10091d,#461076);color:#e6b6ff;font-size:24px;font-weight:700}.footer{text-align:center;padding:28px;color:#9579ad;border-top:1px solid #571080;margin-top:26px}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalbox{background:#170d27;border:1px solid #bc40ff;border-radius:18px;padding:24px;width:min(400px,100%);box-shadow:0 0 30px #7600c655}.modalbox h2{margin-top:0;color:#e6b6ff}.modalbox p{line-height:1.8}.close{float:left;background:none;border:0;font-size:23px}.menuItems button{display:block;width:100%;text-align:right;padding:13px;border:0;border-bottom:1px solid #37204d;background:none}.menuItems button:hover{background:#29133d}.menuItems{position:fixed;top:78px;right:4%;z-index:5;width:min(290px,92%);background:#170d27;border:1px solid #b22bff;border-radius:16px;display:none;box-shadow:0 8px 30px #0008}.menuItems.open{display:block}.note{font-size:12px;color:#9274b1}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{height:72px}.wrap{padding:16px}.hero{min-height:220px}.banner{font-size:20px}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#0d0618;
+ color:#f5eaff;
+ font-family:'Vazirmatn',sans-serif;
+}
+
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:20px;
+ border-bottom:1px solid #a020f0;
+ background:#120821;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.logo{
+ font-size:28px;
+ font-weight:900;
+ color:#d45cff;
+ text-shadow:0 0 15px #b000ff;
+}
+
+button{
+ font-family:inherit;
+ cursor:pointer;
+}
+
+.menuBtn,.accountBtn{
+ background:transparent;
+ color:white;
+ border:2px solid #a020f0;
+ border-radius:25px;
+ padding:12px 20px;
+}
+
+.hero{
+ text-align:center;
+ padding:100px 20px;
+ background:radial-gradient(circle,#54117e,#0d0618 70%);
+ border-bottom:1px solid #a020f0;
+}
+
+.hero h1{
+ font-size:50px;
+ text-shadow:0 0 25px #bc45ff;
+}
+
+.hero p{
+ font-size:23px;
+ color:#d9b8ff;
+}
+
+.wrap{
+ max-width:1000px;
+ margin:auto;
+ padding:25px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+
+.card{
+ border:1px solid #a020f0;
+ background:linear-gradient(145deg,#1c0d30,#100719);
+ padding:25px;
+ border-radius:30px;
+ min-height:220px;
+ box-shadow:0 0 15px #5b168544;
+}
+
+.card h2{
+ color:#e0b3ff;
+}
+
+.card p{
+ color:#c5a9df;
+}
+
+.wide{
+ grid-column:span 2;
+}
+
+.menuItems{
+ display:none;
+ background:#180b28;
+ padding:15px;
+ border-bottom:1px solid #a020f0;
+}
+
+.menuItems a{
+ display:block;
+ color:white;
+ text-decoration:none;
+ padding:12px;
+}
+
+.menuItems a:hover{
+ color:#d45cff;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#9b7bb8;
+}
+
+/* پشتیبانی */
+
+.supportBtn{
+ position:fixed;
+ bottom:20px;
+ left:20px;
+ z-index:100;
+ background:linear-gradient(135deg,#9b20ff,#5700a8);
+ color:white;
+ border:none;
+ border-radius:50px;
+ padding:16px 23px;
+ font-weight:bold;
+ box-shadow:0 0 20px #9b20ff66;
+}
+
+.chatBox{
+ position:fixed;
+ bottom:90px;
+ left:15px;
+ width:min(360px,calc(100vw - 30px));
+ height:480px;
+ max-height:70vh;
+ background:#130a20;
+ border:1px solid #b238ff;
+ border-radius:25px;
+ z-index:101;
+ display:none;
+ flex-direction:column;
+ overflow:hidden;
+ box-shadow:0 0 30px #9b20ff44;
+}
+
+.chatHeader{
+ padding:15px;
+ background:linear-gradient(135deg,#7014b9,#31064f);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-weight:bold;
+}
+
+.closeBtn{
+ background:none;
+ border:none;
+ color:white;
+ font-size:25px;
+}
+
+.chatMessages{
+ flex:1;
+ overflow-y:auto;
+ padding:15px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.message{
+ padding:12px;
+ border-radius:15px;
+ line-height:1.9;
+ font-size:14px;
+ max-width:90%;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.bot{
+ background:#29143c;
+ align-self:flex-start;
+ border:1px solid #61218b;
+}
+
+.user{
+ background:#7020a8;
+ align-self:flex-end;
+}
+
+.chatInputArea{
+ display:flex;
+ gap:8px;
+ padding:12px;
+ border-top:1px solid #552278;
+}
+
+.chatInput{
+ flex:1;
+ min-width:0;
+ padding:12px;
+ border-radius:15px;
+ border:1px solid #8c32c4;
+ background:#0c0615;
+ color:white;
+ font-family:inherit;
+ outline:none;
+}
+
+.sendBtn{
+ background:#9c28df;
+ color:white;
+ border:none;
+ border-radius:15px;
+ padding:10px 16px;
+}
+
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ .wide{grid-column:span 1}
+ .hero h1{font-size:38px}
+ .hero p{font-size:19px}
+ header{gap:10px}
+ .logo{font-size:22px}
+}
 </style>
 </head>
+
 <body>
-<header class="top"><button class="pill" id="account">♙ اکانت</button><div class="logo">👑 لالوچی</div><button class="menuBtn" id="menuBtn" aria-label="منو">☰</button><div class="drop" id="accountDrop"><button class="pill" onclick="showModal('اکانت','بخش اکانت فعلاً در حال آماده‌سازی است.')">ورود / اکانت</button></div></header>
-<nav class="menuItems" id="menu"><button onclick="showModal('سوال از هوش مصنوعی لالوچی','این بخش به‌زودی راه‌اندازی می‌شود.')">🤖 سوال از هوش مصنوعی لالوچی</button><button onclick="showModal('تست لالوچی (عضو انجمن)','این بخش فعلاً خالی است.')">🎮 تست لالوچی (عضو انجمن)</button><button onclick="showModal('پیشنهاد','ایده یا پیشنهادت در نسخه‌های بعدی قابل ثبت خواهد بود.')">💡 پیشنهاد</button><button onclick="showModal('داستان‌ها','داستان‌ها به‌زودی اینجا قرار می‌گیرند.')">📚 داستان‌ها...</button></nav>
-<section class="hero"><div><h1>لالوچی</h1><p>دنیای سرگرمی، خلاقیت و بیشتر...</p></div></section>
-<main class="wrap"><div class="grid">
-<section class="card"><h2>⭐ ایونت ها</h2><div class="empty">هیچی</div></section>
-<section class="card"><h2>🏆 اینچنر</h2><div class="empty">هیچی</div></section>
-<section class="card"><h2>🎁 جوایز</h2><div class="empty">هیچی</div></section>
-<section class="card wide"><h2>📣 اخبار و اطلاعیه ها</h2><div class="empty">هیچی</div></section>
-<section class="card"><h2>🖥️ سرورها</h2><div class="empty">هیچی</div></section>
-</div><div class="banner">با لالوچی همیشه همراه باش!</div></main>
-<footer class="footer">تمامی حقوق محفوظ است © لالوچی</footer>
-<div class="modal" id="modal"><div class="modalbox"><button class="close" id="close">×</button><h2 id="modalTitle"></h2><p id="modalText"></p></div></div>
+
+<header>
+ <button class="menuBtn" onclick="toggleMenu()">☰</button>
+ <div class="logo">👑 لالوچی</div>
+ <button class="accountBtn" onclick="account()">👤 اکانت</button>
+</header>
+
+<nav class="menuItems" id="menu">
+ <a href="#">🏠 خانه</a>
+ <a href="#favorites">⭐ ایونت ها</a>
+ <a href="#champions">🏆 اینچنر</a>
+ <a href="#support">🤖 پشتیبانی</a>
+</nav>
+
+<section class="hero">
+ <h1>لالوچی</h1>
+ <p>دنیای سرگرمی، خلاقیت و بیشتر...</p>
+</section>
+
+<main class="wrap">
+ <div class="grid">
+
+  <section class="card" id="favorites">
+   <h2>⭐ ایونت ها</h2>
+   <p>هیچی</p>
+  </section>
+
+  <section class="card" id="champions">
+   <h2>🏆 اینچنر</h2>
+   <p>به زودی...</p>
+  </section>
+
+  <section class="card">
+   <h2>🎁 هدایا</h2>
+   <p>به زودی...</p>
+  </section>
+
+  <section class="card wide">
+   <h2>📢 اخبار</h2>
+   <p>اخبار و اتفاقات جدید لالوچی.</p>
+  </section>
+
+  <section class="card wide" id="support">
+   <h2>🤖 پشتیبانی هوشمند</h2>
+   <p>برای صحبت با پشتیبانی روی دکمه پایین صفحه بزن.</p>
+   <button class="sendBtn" onclick="openChat()">شروع گفتگو</button>
+  </section>
+
+ </div>
+</main>
+
+<footer>
+ لالوچی 👑
+</footer>
+
+<button class="supportBtn" onclick="openChat()">🤖 پشتیبانی</button>
+
+<div class="chatBox" id="chatBox">
+
+ <div class="chatHeader">
+  <span>🤖 پشتیبانی لالوچی</span>
+  <button class="closeBtn" onclick="closeChat()">×</button>
+ </div>
+
+ <div class="chatMessages" id="messages">
+  <div class="message bot">
+   سلام! 👋 به پشتیبانی لالوچی خوش اومدی.
+   چطور می‌تونم کمکت کنم؟
+   زنده باد ممد خالرباب....
+  </div>
+ </div>
+
+ <div class="chatInputArea">
+  <input
+   id="chatInput"
+   class="chatInput"
+   type="text"
+   placeholder="پیامت رو بنویس..."
+   autocomplete="off"
+  >
+  <button class="sendBtn" onclick="sendMessage()">ارسال</button>
+ </div>
+
+</div>
+
 <script>
-const menu=document.getElementById('menu'),accountDrop=document.getElementById('accountDrop');document.getElementById('menuBtn').onclick=()=>{menu.classList.toggle('open');accountDrop.classList.remove('open')};document.getElementById('account').onclick=()=>{accountDrop.classList.toggle('open');menu.classList.remove('open')};function showModal(t,m){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=m;document.getElementById('modal').classList.add('open');menu.classList.remove('open');accountDrop.classList.remove('open')};document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')};document.addEventListener('click',e=>{if(!e.target.closest('#menuBtn')&&!e.target.closest('#menu')&&!e.target.closest('#account')&&!e.target.closest('#accountDrop')){menu.classList.remove('open');accountDrop.classList.remove('open')}});
+
+function toggleMenu(){
+ const m=document.getElementById('menu');
+ m.style.display=m.style.display==='block'?'none':'block';
+}
+
+function account(){
+ alert('بخش اکانت به زودی فعال می‌شود!');
+}
+
+function openChat(){
+ document.getElementById('chatBox').style.display='flex';
+ document.getElementById('chatInput').focus();
+}
+
+function closeChat(){
+ document.getElementById('chatBox').style.display='none';
+}
+
+function addMessage(text,type){
+ const box=document.getElementById('messages');
+ const div=document.createElement('div');
+ div.className='message '+type;
+ div.textContent=text;
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+
+function getAnswer(text){
+ const t=text.toLowerCase();
+
+ if(t.includes('سلام') || t.includes('درود'))
+  return 'سلام! خوش اومدی به لالوچی 😄 چه کمکی از دستم برمیاد؟';
+
+ if(t.includes('سایت') || t.includes('لالوچی'))
+  return 'اینجا سایت لالوچی هست! اگه درباره بخش‌های سایت سوالی داری بپرس.';
+
+ if(t.includes('اکانت') || t.includes('حساب'))
+  return 'بخش اکانت هنوز در حال توسعه است و به زودی امکانات بیشتری بهش اضافه می‌شه.';
+
+ if(t.includes('ایونت') || t.includes('رویداد'))
+  return 'بخش ایونت‌ها در حال آماده‌سازی است!';
+
+ if(t.includes('مشکل') || t.includes('ارور') || t.includes('خطا'))
+  return 'لطفاً مشکلت رو با جزئیات بیشتری توضیح بده تا بهتر بتونم راهنمایی کنم.';
+
+ if(t.includes('ممنون') || t.includes('مرسی'))
+  return 'خواهش می‌کنم! هر وقت نیاز داشتی من اینجام.';
+
+ if(t.includes('کی') || t.includes('زمان'))
+  return 'برای زمان دقیق انتشار امکانات جدید هنوز اطلاعاتی نداریم.';
+
+ return 'پیامت رو دریافت کردم! فعلاً نسخه اولیه پشتیبانی هستم و به مرور با قابلیت‌های بیشتری به‌روز می‌شم.';
+}
+
+function sendMessage(){
+ const input=document.getElementById('chatInput');
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ addMessage(text,'user');
+ input.value='';
+
+ const answer=getAnswer(text);
+ const finalAnswer=answer+'\n\nزنده باد ممد خالرباب....';
+
+ setTimeout(()=>{
+  addMessage(finalAnswer,'bot');
+ },400);
+}
+
+document.getElementById('chatInput').addEventListener('keydown',function(e){
+ if(e.key==='Enter')sendMessage();
+});
+
 </script>
-</body></html>
+
+</body>
+  </html>
+  
